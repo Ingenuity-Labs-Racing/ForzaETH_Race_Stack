@@ -2,8 +2,8 @@
     "name": "ForzaETH Race Stack Humble",
     "privileged": true,
     "remoteUser": "${localEnv:USER}",
-    // "image": "jet_forzaeth_racestack_ros2:humble",
-    "image": "nuc_forzaeth_racestack_ros2:humble",
+    // "image": "nuc_forzaeth_racestack_ros2:humble",
+    "image": "jet_forzaeth_racestack_ros2:humble",
     "initializeCommand": "/bin/bash -c 'source ${localWorkspaceFolder}/.devcontainer/xauth_setup.sh'",
     "workspaceFolder": "/home/${localEnv:USER}/ws/src/race_stack/",
     "workspaceMount": "source=${localWorkspaceFolder},target=/home/${localEnv:USER}/ws/src/race_stack,type=bind",
@@ -11,13 +11,14 @@
         "vscode": {
             "extensions": [
                 "ms-vscode.cpptools",
+                "ms-python.python",
                 "ms-vscode.cpptools-themes",
                 "ms-vscode.cpptools-extension-pack",
                 "twxs.cmake",
                 "donjayamanne.python-extension-pack",
                 "aaron-bond.better-comments",
                 "eamodio.gitlens",
-                "ms-iot.vscode-ros",
+                "Ranch-Hand-Robotics.rde-ros-2",
                 "Github.copilot",
                 "redhat.vscode-xml",
                 "ms-python.autopep8",
@@ -28,8 +29,16 @@
             ]
         }
     },
+    "features": {
+        "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    },
+    "forwardPorts": [
+        6080,
+        8765
+    ],
     "containerEnv": {
-        "DISPLAY": "${localEnv:DISPLAY}",
+        "DISPLAY": ":1",
+        "LIBGL_ALWAYS_SOFTWARE": "1",
         "XAUTHORITY": "/tmp/.Xauthority",
         "ROS_LOCALHOST_ONLY": "0",
         "ROS_DOMAIN_ID": "6",
@@ -38,13 +47,13 @@
     },
     "runArgs": [
         "--name",
-        "nuc_forzaeth_racestack_ros2_humble",
+        "jet_forzaeth_racestack_ros2_humble",
         "--net",
         "host",
         "--privileged"
     ],
     "mounts": [
-        "source=/home/${localEnv:USER}/.Xauthority,target=/tmp/.Xauthority,type=bind,consistency=cached",
+        // "source=/home/${localEnv:USER}/.Xauthority,target=/tmp/.Xauthority,type=bind,consistency=cached",
         "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
         "source=/dev,target=/dev,type=bind,consistency=cached",
         "source=${localWorkspaceFolder}/../cache/humble/build,target=/home/${localEnv:USER}/ws/build,type=bind",
